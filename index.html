@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffe4e8">
+  <title>15 meses · Febrero 2027</title>
+  <style>
+    :root{--bg:#fff1f3;--pink:#ffd3db;--red:#d6264f;--wine:#7a1531;--ink:#3d1621;--muted:#8a5a66;--cream:#fffaf6;
+      --serif:Georgia,"Times New Roman",serif;--sans:"Segoe UI",system-ui,Arial,sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:hidden}
+    img{display:block;max-width:100%}button{font:inherit}
+    :focus-visible{outline:3px solid var(--red);outline-offset:4px}
+
+    .hero{min-height:100vh;display:grid;place-items:center;padding:60px 16px;text-align:center;
+      background:radial-gradient(circle at 15% 20%,#ffc2cf 0 8%,transparent 9%),radial-gradient(circle at 85% 75%,#ffc2cf 0 6%,transparent 7%),radial-gradient(circle at 75% 15%,#ffd9e0 0 5%,transparent 6%),linear-gradient(160deg,#fff1f3,#ffdce3)}
+    .kicker{margin:0;color:var(--red);font:800 12px var(--sans);letter-spacing:.3em;text-transform:uppercase}
+    h1{margin:14px 0 8px;font:400 clamp(40px,7vw,72px)/1.05 var(--serif);color:var(--wine)}
+    .lead{margin:0 auto 34px;max-width:520px;color:var(--muted);font:italic 19px/1.5 var(--serif)}
+
+    .ticket{position:relative;width:min(460px,92vw);margin:0 auto;padding:22px;border-radius:18px;background:var(--red);color:#fff;box-shadow:0 24px 60px #d6264f40;
+      -webkit-mask:radial-gradient(circle at 0 50%,transparent 16px,#000 17px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 16px,#000 17px) right/51% 100% no-repeat;
+      mask:radial-gradient(circle at 0 50%,transparent 16px,#000 17px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 16px,#000 17px) right/51% 100% no-repeat}
+    .ticket-top{display:flex;justify-content:space-between;font:800 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.9}
+    .ticket h2{margin:6px 0 16px;font:400 30px var(--serif)}
+    .scratch{position:relative;height:170px;border-radius:12px;background:var(--cream);color:var(--wine);overflow:hidden}
+    .prize{position:absolute;inset:0;display:grid;place-content:center;padding:14px}
+    .prize small{font:800 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
+    .prize strong{display:block;margin:6px 0;font:400 34px/1.1 var(--serif)}
+    .prize span{color:var(--muted);font-size:15px}
+    canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;transition:opacity .8s}
+    canvas.gone{opacity:0;pointer-events:none}
+    .ticket-foot{margin-top:14px;font:600 13px var(--sans);opacity:.9}
+    .reveal-btn{margin-top:18px;border:0;background:none;color:var(--wine);text-decoration:underline;text-underline-offset:4px;cursor:pointer;font-size:14px}
+
+    section{padding:84px 16px}
+    .wrap{width:min(1080px,100%);margin:0 auto}
+    .title{text-align:center;max-width:620px;margin:0 auto 42px}
+    .title small{color:var(--red);font:800 11px var(--sans);letter-spacing:.25em;text-transform:uppercase}
+    .title h2{margin:10px 0;font:400 clamp(32px,5vw,48px)/1.1 var(--serif);color:var(--wine)}
+    .title p{margin:0;color:var(--muted)}
+
+    /* Vales de amor */
+    .coupons{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px}
+    .coupon{position:relative;display:grid;grid-template-columns:1fr;background:var(--cream);border:2px dashed #f0a7b6;border-radius:14px;overflow:hidden;transition:transform .3s}
+    .coupon:hover{transform:translateY(-4px) rotate(-.5deg)}
+    .coupon img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 30%}
+    .coupon .body{padding:14px 16px 16px}
+    .coupon small{color:var(--red);font:800 10px var(--sans);letter-spacing:.2em;text-transform:uppercase}
+    .coupon h3{margin:4px 0 10px;font:400 22px/1.2 var(--serif);color:var(--wine)}
+    .coupon button{border:0;border-radius:999px;padding:8px 16px;background:var(--red);color:#fff;font-weight:700;font-size:13px;cursor:pointer}
+    .coupon.used button{background:#c9a3ac;cursor:default}
+    .coupon.used::after{content:"CANJEADO ♥";position:absolute;top:22px;right:-34px;padding:4px 40px;background:var(--wine);color:#fff;font:800 11px var(--sans);letter-spacing:.15em;transform:rotate(35deg)}
+
+    /* Carta */
+    .letter{position:relative;width:min(700px,100%);margin:0 auto;padding:clamp(30px,6vw,60px);background:var(--cream);border-radius:6px;box-shadow:0 24px 60px #7a153122}
+    .letter::before{content:"♥";position:absolute;top:-26px;left:50%;width:52px;height:52px;margin-left:-26px;display:grid;place-items:center;border-radius:50%;background:var(--red);color:#fff;font-size:24px;box-shadow:0 6px 16px #d6264f55}
+    .letter .date{margin:0 0 8px;text-align:center;color:var(--red);font:800 11px var(--sans);letter-spacing:.2em;text-transform:uppercase}
+    .letter h3{margin:0 0 24px;text-align:center;font:400 clamp(30px,5vw,42px)/1.15 var(--serif);color:var(--wine)}
+    .letter p{margin:0 0 16px;font:18px/1.85 var(--serif)}
+    .letter .sign{text-align:right;color:var(--red);font:italic 22px var(--serif)}
+    footer{padding:30px 16px 44px;text-align:center;color:var(--muted);font-size:13px}
+    .burst{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+    .burst span{position:absolute;color:var(--red);animation:pop 1.6s ease-out forwards}
+    @keyframes pop{from{transform:translate(0,0) scale(.4);opacity:1}to{transform:translate(var(--x),var(--y)) scale(1.2);opacity:0}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="kicker">Febrero · 2027 · 15 meses</p>
+      <h1>Un San Valentín<br>con premio</h1>
+      <p class="lead">Este boleto es solo para usted. Ráspelo con el dedo para ver lo que ganó.</p>
+      <div class="ticket">
+        <div class="ticket-top"><span>Lotería del amor</span><span>Nº 15</span></div>
+        <h2>Raspe y gane</h2>
+        <div class="scratch">
+          <div class="prize" id="premio" aria-live="polite">
+            <small>Premio mayor</small>
+            <strong>Mi corazón,<br>para siempre</strong>
+            <span>Válido todos los días del año. No caduca.</span>
+          </div>
+          <canvas id="capa" aria-label="Zona para raspar"></canvas>
+        </div>
+        <div class="ticket-foot">Boleto ganador garantizado · 14 de febrero</div>
+      </div>
+      <button class="reveal-btn" type="button" id="revelar">Revelar sin raspar</button>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="wrap">
+        <div class="title"><small>Sus vales de amor</small><h2>Ocho recuerdos, ocho vales</h2><p>Cada foto trae un vale. Canjéelos cuando quiera, yo cumplo.</p></div>
+        <div class="coupons">
+          <article class="coupon"><img src="img/5.jpeg" alt="Recuerdo 5 de nosotros" loading="lazy"><div class="body"><small>Vale por</small><h3>Un beso sorpresa</h3><button type="button">Canjear</button></div></article>
+          <article class="coupon"><img src="img/8.jpeg" alt="Recuerdo 8 de nosotros" loading="lazy"><div class="body"><small>Vale por</small><h3>Un abrazo de cinco minutos</h3><button type="button">Canjear</button></div></article>
+          <article class="coupon"><img src="img/6.jpeg" alt="Recuerdo 6 de nosotros" loading="lazy"><div class="body"><small>Vale por</small><h3>Un paseo a donde usted elija</h3><button type="button">Canjear</button></div></article>
+          <article class="coupon"><img src="img/2.jpeg" alt="Recuerdo 2 de nosotros" loading="lazy"><div class="body"><small>Vale por</small><h3>Una tarde de película en casa</h3><button type="button">Canjear</button></div></article>
+          <article class="coupon"><img src="img/1.jpeg" alt="Recuerdo 1 de nosotros" loading="lazy"><div class="body"><small>Vale por</small><h3>Una cita sin celulares</h3><button type="button">Canjear</button></div></article>
+          <article class="coupon"><img src="img/3.jpeg" alt="Recuerdo 3 de nosotros" loading="lazy"><div class="body"><small>Vale por</small><h3>Hacerla reír hasta llorar</h3><button type="button">Canjear</button></div></article>
+          <article class="coupon"><img src="img/4.jpeg" alt="Recuerdo 4 de nosotros" loading="lazy"><div class="body"><small>Vale por</small><h3>Un atardecer juntos</h3><button type="button">Canjear</button></div></article>
+          <article class="coupon"><img src="img/7.jpeg" alt="Recuerdo 7 de nosotros" loading="lazy"><div class="body"><small>Vale por</small><h3>Un día de naturaleza</h3><button type="button">Canjear</button></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <article class="letter">
+          <p class="date">Febrero de 2027 · 15 meses</p>
+          <h3>Mi San Valentín favorita</h3>
+          <p>Quince meses juntos, y este es nuestro segundo San Valentín. Me sigue pareciendo increíble la suerte que tuve el día que usted llegó a mi vida.</p>
+          <p>Dicen que febrero es el mes del amor, pero con usted lo he sentido todos los meses: en los mensajes de buenos días, en las risas tontas, en los abrazos que arreglan cualquier día malo.</p>
+          <p>Gracias por quererme como me quiere, por su ternura y por la forma tan bonita en que cuida lo nuestro. Usted es mi premio mayor, y no lo digo solo porque lo diga el boleto.</p>
+          <p>Feliz mesiversario y feliz día del amor, mi reina. La amo muchísimo.</p>
+          <p class="sign">Siempre suyo ♥</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer>Hecho especialmente para usted · Febrero 2027</footer>
+  <div class="burst" id="burst" aria-hidden="true"></div>
+
+  <script>
+    const calma=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function corazones(x,y,n=18){if(calma)return;const b=document.getElementById('burst');
+      for(let i=0;i<n;i++){const s=document.createElement('span');s.textContent='♥';s.style.left=x+'px';s.style.top=y+'px';
+        s.style.fontSize=(12+Math.random()*18)+'px';s.style.setProperty('--x',(Math.random()*260-130)+'px');s.style.setProperty('--y',(Math.random()*-220-40)+'px');
+        b.appendChild(s);setTimeout(()=>s.remove(),1700)}}
+
+    // Raspadita
+    const cv=document.getElementById('capa'),ctx=cv.getContext('2d');let listo=false,raspando=false;
+    function pintar(){const r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1;cv.width=r.width*dpr;cv.height=r.height*dpr;ctx.scale(dpr,dpr);
+      const g=ctx.createLinearGradient(0,0,r.width,r.height);g.addColorStop(0,'#c9c9cf');g.addColorStop(.5,'#eeeef2');g.addColorStop(1,'#b7b7be');
+      ctx.fillStyle=g;ctx.fillRect(0,0,r.width,r.height);ctx.fillStyle='#8d8d96';ctx.font='700 16px Segoe UI, Arial';ctx.textAlign='center';
+      for(let y=24;y<r.height;y+=34)for(let x=20;x<r.width;x+=46)ctx.fillText('♥',x+(y%68?23:0),y);
+      ctx.fillStyle='#5d5d66';ctx.font='800 15px Segoe UI, Arial';ctx.fillText('RASPE AQUÍ',r.width/2,r.height/2+5);ctx.globalCompositeOperation='destination-out'}
+    pintar();
+    function raspar(e){if(!raspando||listo)return;const r=cv.getBoundingClientRect();ctx.beginPath();ctx.arc(e.clientX-r.left,e.clientY-r.top,22,0,Math.PI*2);ctx.fill();revisar()}
+    let cuenta=0;function revisar(){if(++cuenta%12)return;const d=ctx.getImageData(0,0,cv.width,cv.height).data;let vacio=0;
+      for(let i=3;i<d.length;i+=64)if(d[i]===0)vacio++;if(vacio/(d.length/64)>.5)ganar()}
+    function ganar(){if(listo)return;listo=true;cv.classList.add('gone');const r=cv.getBoundingClientRect();corazones(r.left+r.width/2,r.top+r.height/2,30)}
+    cv.addEventListener('pointerdown',e=>{raspando=true;cv.setPointerCapture(e.pointerId);raspar(e)});
+    cv.addEventListener('pointermove',raspar);cv.addEventListener('pointerup',()=>raspando=false);
+    document.getElementById('revelar').onclick=ganar;
+
+    // Vales
+    document.querySelectorAll('.coupon button').forEach(b=>b.onclick=e=>{const c=b.closest('.coupon');if(c.classList.contains('used'))return;
+      c.classList.add('used');b.textContent='¡Canjeado!';corazones(e.clientX,e.clientY)});
+  </script>
+</body>
+</html>
