@@ -1,155 +1,184 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffe4e8">
-  <title>15 meses · Febrero 2027</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fbdfe3">
+  <meta name="robots" content="noindex">
+  <title>Quince meses</title>
+  <meta name="description" content="Un boleto de San Valentín para raspar con el dedo, y ocho vales.">
+  <meta property="og:title" content="Quince meses">
+  <meta property="og:description" content="Un boleto de San Valentín para raspar con el dedo, y ocho vales.">
+  <meta property="og:image" content="https://lordmayes-cyber.github.io/messiversario15/img/1.jpeg">
+  <meta property="og:url" content="https://lordmayes-cyber.github.io/messiversario15/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bellota+Text:wght@400;700&display=swap">
   <style>
-    :root{--bg:#fff1f3;--pink:#ffd3db;--red:#d6264f;--wine:#7a1531;--ink:#3d1621;--muted:#8a5a66;--cream:#fffaf6;
-      --serif:Georgia,"Times New Roman",serif;--sans:"Segoe UI",system-ui,Arial,sans-serif}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}
-    body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:hidden}
-    img{display:block;max-width:100%}button{font:inherit}
-    :focus-visible{outline:3px solid var(--red);outline-offset:4px}
+    *,*::before,*::after{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-behavior:smooth}
+    body{margin:0;background:var(--fondo);color:var(--tinta);font-family:var(--letra);font-size:18px;line-height:1.65;overflow-wrap:break-word}
+    img{display:block;max-width:100%;height:auto}
+    h1,h2,h3,p,figure,ol,ul{margin:0;padding:0}
+    h1,h2,h3{font-weight:400;text-wrap:balance}
+    button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+    a{color:inherit;touch-action:manipulation}
+    ::selection{background:var(--acento);color:var(--fondo)}
+    :focus-visible{outline:2px solid var(--acento);outline-offset:4px}
+    .foto button{display:block;width:100%;cursor:zoom-in}
+    .foto img{width:100%}
+    .carta p{text-wrap:pretty}
+    .carta p + p{margin-top:1.15em}
+    .visor{width:100%;max-width:none;height:100%;height:100dvh;max-height:none;margin:0;border:0;padding:0;background:var(--visor,var(--fondo));color:var(--visor-tinta,var(--tinta));overflow:hidden}
+    .visor::backdrop{background:var(--visor,var(--fondo))}
+    .pista{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+    .pista::-webkit-scrollbar{display:none}
+    .pista:focus-visible{outline:0}
+    .pista figure{flex:0 0 100%;height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:14px;padding:calc(64px + env(safe-area-inset-top)) 16px calc(76px + env(safe-area-inset-bottom));scroll-snap-align:center;scroll-snap-stop:always}
+    .pista img{width:100%;height:100%;object-fit:contain}
+    .pista figcaption{text-align:center;font-size:17px;line-height:1.4;max-width:34em;margin:0 auto}
+    .mando{position:absolute;width:48px;height:48px;display:grid;place-items:center}
+    .mando svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+    .mando:disabled{opacity:.25;cursor:default}
+    .cerrar{top:calc(8px + env(safe-area-inset-top));right:8px}
+    .antes{left:8px;bottom:calc(12px + env(safe-area-inset-bottom))}
+    .luego{right:8px;bottom:calc(12px + env(safe-area-inset-bottom))}
+    .cuenta{position:absolute;left:0;right:0;bottom:calc(24px + env(safe-area-inset-bottom));text-align:center;font-size:15px;line-height:24px;font-variant-numeric:tabular-nums;pointer-events:none}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}}
 
-    .hero{min-height:100vh;display:grid;place-items:center;padding:60px 16px;text-align:center;
-      background:radial-gradient(circle at 15% 20%,#ffc2cf 0 8%,transparent 9%),radial-gradient(circle at 85% 75%,#ffc2cf 0 6%,transparent 7%),radial-gradient(circle at 75% 15%,#ffd9e0 0 5%,transparent 6%),linear-gradient(160deg,#fff1f3,#ffdce3)}
-    .kicker{margin:0;color:var(--red);font:800 12px var(--sans);letter-spacing:.3em;text-transform:uppercase}
-    h1{margin:14px 0 8px;font:400 clamp(40px,7vw,72px)/1.05 var(--serif);color:var(--wine)}
-    .lead{margin:0 auto 34px;max-width:520px;color:var(--muted);font:italic 19px/1.5 var(--serif)}
-
-    .ticket{position:relative;width:min(460px,92vw);margin:0 auto;padding:22px;border-radius:18px;background:var(--red);color:#fff;box-shadow:0 24px 60px #d6264f40;
-      -webkit-mask:radial-gradient(circle at 0 50%,transparent 16px,#000 17px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 16px,#000 17px) right/51% 100% no-repeat;
-      mask:radial-gradient(circle at 0 50%,transparent 16px,#000 17px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 16px,#000 17px) right/51% 100% no-repeat}
-    .ticket-top{display:flex;justify-content:space-between;font:800 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.9}
-    .ticket h2{margin:6px 0 16px;font:400 30px var(--serif)}
-    .scratch{position:relative;height:170px;border-radius:12px;background:var(--cream);color:var(--wine);overflow:hidden}
-    .prize{position:absolute;inset:0;display:grid;place-content:center;padding:14px}
-    .prize small{font:800 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
-    .prize strong{display:block;margin:6px 0;font:400 34px/1.1 var(--serif)}
-    .prize span{color:var(--muted);font-size:15px}
-    canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;transition:opacity .8s}
-    canvas.gone{opacity:0;pointer-events:none}
-    .ticket-foot{margin-top:14px;font:600 13px var(--sans);opacity:.9}
-    .reveal-btn{margin-top:18px;border:0;background:none;color:var(--wine);text-decoration:underline;text-underline-offset:4px;cursor:pointer;font-size:14px}
-
-    section{padding:84px 16px}
-    .wrap{width:min(1080px,100%);margin:0 auto}
-    .title{text-align:center;max-width:620px;margin:0 auto 42px}
-    .title small{color:var(--red);font:800 11px var(--sans);letter-spacing:.25em;text-transform:uppercase}
-    .title h2{margin:10px 0;font:400 clamp(32px,5vw,48px)/1.1 var(--serif);color:var(--wine)}
-    .title p{margin:0;color:var(--muted)}
-
-    /* Vales de amor */
-    .coupons{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px}
-    .coupon{position:relative;display:grid;grid-template-columns:1fr;background:var(--cream);border:2px dashed #f0a7b6;border-radius:14px;overflow:hidden;transition:transform .3s}
-    .coupon:hover{transform:translateY(-4px) rotate(-.5deg)}
-    .coupon img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 30%}
-    .coupon .body{padding:14px 16px 16px}
-    .coupon small{color:var(--red);font:800 10px var(--sans);letter-spacing:.2em;text-transform:uppercase}
-    .coupon h3{margin:4px 0 10px;font:400 22px/1.2 var(--serif);color:var(--wine)}
-    .coupon button{border:0;border-radius:999px;padding:8px 16px;background:var(--red);color:#fff;font-weight:700;font-size:13px;cursor:pointer}
-    .coupon.used button{background:#c9a3ac;cursor:default}
-    .coupon.used::after{content:"CANJEADO ♥";position:absolute;top:22px;right:-34px;padding:4px 40px;background:var(--wine);color:#fff;font:800 11px var(--sans);letter-spacing:.15em;transform:rotate(35deg)}
-
-    /* Carta */
-    .letter{position:relative;width:min(700px,100%);margin:0 auto;padding:clamp(30px,6vw,60px);background:var(--cream);border-radius:6px;box-shadow:0 24px 60px #7a153122}
-    .letter::before{content:"♥";position:absolute;top:-26px;left:50%;width:52px;height:52px;margin-left:-26px;display:grid;place-items:center;border-radius:50%;background:var(--red);color:#fff;font-size:24px;box-shadow:0 6px 16px #d6264f55}
-    .letter .date{margin:0 0 8px;text-align:center;color:var(--red);font:800 11px var(--sans);letter-spacing:.2em;text-transform:uppercase}
-    .letter h3{margin:0 0 24px;text-align:center;font:400 clamp(30px,5vw,42px)/1.15 var(--serif);color:var(--wine)}
-    .letter p{margin:0 0 16px;font:18px/1.85 var(--serif)}
-    .letter .sign{text-align:right;color:var(--red);font:italic 22px var(--serif)}
-    footer{padding:30px 16px 44px;text-align:center;color:var(--muted);font-size:13px}
-    .burst{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
-    .burst span{position:absolute;color:var(--red);animation:pop 1.6s ease-out forwards}
-    @keyframes pop{from{transform:translate(0,0) scale(.4);opacity:1}to{transform:translate(var(--x),var(--y)) scale(1.2);opacity:0}}
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+    /* Un boleto para raspar y ocho vales que se apilan al bajar. */
+    :root{--fondo:#fbdfe3;--tinta:#5a0f22;--acento:#b3173d;--letra:"Bellota Text",system-ui,sans-serif}
+    ::selection{color:#fff}
+    .inicio{min-height:100svh;display:grid;align-content:center;justify-items:center;gap:20px;padding:calc(20px + env(safe-area-inset-top)) 20px 20px;text-align:center}
+    h1{font-weight:400;font-size:clamp(42px,12.4vw,72px);line-height:1.05}
+    .inicio p{font-size:19px;line-height:1.4;max-width:24em;text-wrap:balance}
+    .boleto{position:relative;width:min(100%,58svh*.82,420px);aspect-ratio:.82;border-radius:26px;overflow:hidden;background:#fff}
+    .boleto .foto,.boleto .foto button{height:100%}
+    .boleto .foto img{height:100%;object-fit:cover}
+    .boleto figcaption{position:absolute;inset:auto 0 0;padding:70px 18px 20px;background:linear-gradient(#0000,rgb(50 5 18/.78));color:#fff;font-size:23px;line-height:1.2;pointer-events:none}
+    .boleto canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .7s}
+    .boleto.listo canvas{opacity:0;pointer-events:none}
+    .sin-raspar{min-height:44px;padding:0 10px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;transition:opacity .3s}
+    .listo + .sin-raspar{opacity:0;pointer-events:none}
+    html:not(.js) .sin-raspar{display:none}
+    .vales{max-width:520px;margin:0 auto;padding:60px 20px 0}
+    .vales h2{font-weight:400;font-size:clamp(32px,9vw,46px);line-height:1.1;text-align:center;margin-bottom:30px}
+    .vales ul{list-style:none}
+    .vales li{position:sticky;top:calc(5svh + var(--i)*9px);margin-bottom:46px}
+    .vales .foto{background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 -6px 24px rgb(120 20 50/.1)}
+    .vales img{aspect-ratio:1;max-height:62svh;object-fit:cover}
+    .vales figcaption{padding:16px 22px 20px;font-size:18px;line-height:1.3}
+    .vales b{display:block;font-weight:700;font-size:24px;color:var(--acento)}
+    .carta{max-width:600px;margin:0 auto;padding:120px 26px calc(120px + env(safe-area-inset-bottom));font-size:20px;line-height:1.7}
+    .carta h2{font-weight:400;font-size:clamp(34px,9.6vw,50px);line-height:1.1;margin-bottom:28px;color:var(--acento)}
+    .carta .firma{margin-top:1.6em;font-weight:700}
+    @media(max-height:520px){.boleto{width:300px}.vales li{position:static}}
   </style>
 </head>
 <body>
-  <header class="hero">
-    <div>
-      <p class="kicker">Febrero · 2027 · 15 meses</p>
-      <h1>Un San Valentín<br>con premio</h1>
-      <p class="lead">Este boleto es solo para usted. Ráspelo con el dedo para ver lo que ganó.</p>
-      <div class="ticket">
-        <div class="ticket-top"><span>Lotería del amor</span><span>Nº 15</span></div>
-        <h2>Raspe y gane</h2>
-        <div class="scratch">
-          <div class="prize" id="premio" aria-live="polite">
-            <small>Premio mayor</small>
-            <strong>Mi corazón,<br>para siempre</strong>
-            <span>Válido todos los días del año. No caduca.</span>
-          </div>
-          <canvas id="capa" aria-label="Zona para raspar"></canvas>
-        </div>
-        <div class="ticket-foot">Boleto ganador garantizado · 14 de febrero</div>
-      </div>
-      <button class="reveal-btn" type="button" id="revelar">Revelar sin raspar</button>
-    </div>
-  </header>
-
   <main>
-    <section>
-      <div class="wrap">
-        <div class="title"><small>Sus vales de amor</small><h2>Ocho recuerdos, ocho vales</h2><p>Cada foto trae un vale. Canjéelos cuando quiera, yo cumplo.</p></div>
-        <div class="coupons">
-          <article class="coupon"><img src="img/5.jpeg" alt="Recuerdo 5 de nosotros" loading="lazy"><div class="body"><small>Vale por</small><h3>Un beso sorpresa</h3><button type="button">Canjear</button></div></article>
-          <article class="coupon"><img src="img/8.jpeg" alt="Recuerdo 8 de nosotros" loading="lazy"><div class="body"><small>Vale por</small><h3>Un abrazo de cinco minutos</h3><button type="button">Canjear</button></div></article>
-          <article class="coupon"><img src="img/6.jpeg" alt="Recuerdo 6 de nosotros" loading="lazy"><div class="body"><small>Vale por</small><h3>Un paseo a donde usted elija</h3><button type="button">Canjear</button></div></article>
-          <article class="coupon"><img src="img/2.jpeg" alt="Recuerdo 2 de nosotros" loading="lazy"><div class="body"><small>Vale por</small><h3>Una tarde de película en casa</h3><button type="button">Canjear</button></div></article>
-          <article class="coupon"><img src="img/1.jpeg" alt="Recuerdo 1 de nosotros" loading="lazy"><div class="body"><small>Vale por</small><h3>Una cita sin celulares</h3><button type="button">Canjear</button></div></article>
-          <article class="coupon"><img src="img/3.jpeg" alt="Recuerdo 3 de nosotros" loading="lazy"><div class="body"><small>Vale por</small><h3>Hacerla reír hasta llorar</h3><button type="button">Canjear</button></div></article>
-          <article class="coupon"><img src="img/4.jpeg" alt="Recuerdo 4 de nosotros" loading="lazy"><div class="body"><small>Vale por</small><h3>Un atardecer juntos</h3><button type="button">Canjear</button></div></article>
-          <article class="coupon"><img src="img/7.jpeg" alt="Recuerdo 7 de nosotros" loading="lazy"><div class="body"><small>Vale por</small><h3>Un día de naturaleza</h3><button type="button">Canjear</button></div></article>
-        </div>
-      </div>
+    <section class="inicio">
+      <h1>Quince meses</h1>
+      <p>Un boleto de San Valentín, solo para usted. Ráspelo con el dedo.</p>
+      <div class="boleto" id="boleto"><figure class="foto"><button type="button" aria-label="Ver en grande: Ella con la mano en la mejilla de él"><img src="img/1.jpeg" width="960" height="1280" alt="Ella con la mano en la mejilla de él" style="object-position:50% 73%" decoding="async"></button><figcaption>Premio mayor: mi corazón, para siempre</figcaption></figure></div>
+      <button class="sin-raspar" type="button" id="revelar">Ver sin raspar</button>
     </section>
-
-    <section>
-      <div class="wrap">
-        <article class="letter">
-          <p class="date">Febrero de 2027 · 15 meses</p>
-          <h3>Mi San Valentín favorita</h3>
-          <p>Quince meses juntos, y este es nuestro segundo San Valentín. Me sigue pareciendo increíble la suerte que tuve el día que usted llegó a mi vida.</p>
-          <p>Dicen que febrero es el mes del amor, pero con usted lo he sentido todos los meses: en los mensajes de buenos días, en las risas tontas, en los abrazos que arreglan cualquier día malo.</p>
-          <p>Gracias por quererme como me quiere, por su ternura y por la forma tan bonita en que cuida lo nuestro. Usted es mi premio mayor, y no lo digo solo porque lo diga el boleto.</p>
-          <p>Feliz mesiversario y feliz día del amor, mi reina. La amo muchísimo.</p>
-          <p class="sign">Siempre suyo ♥</p>
-        </article>
-      </div>
+    <section class="vales">
+      <h2>Y ocho vales, para cuando quiera</h2>
+      <ul>
+      <li style="--i:0"><figure class="foto"><button type="button" aria-label="Ver en grande: Ella abrazándolo frente a la puerta"><img src="img/2.jpeg" width="960" height="1280" alt="Ella abrazándolo frente a la puerta" style="object-position:50% 50%" loading="lazy" decoding="async"></button><figcaption>Vale por <b>un beso sorpresa</b></figcaption></figure></li>
+      <li style="--i:1"><figure class="foto"><button type="button" aria-label="Ver en grande: Ella abrazándolo por la espalda de noche"><img src="img/3.jpeg" width="960" height="1280" alt="Ella abrazándolo por la espalda de noche" style="object-position:50% 50%" loading="lazy" decoding="async"></button><figcaption>Vale por <b>un abrazo de cinco minutos</b></figcaption></figure></li>
+      <li style="--i:2"><figure class="foto"><button type="button" aria-label="Ver en grande: Los dos de pie junto al agua verde"><img src="img/4.jpeg" width="780" height="1040" alt="Los dos de pie junto al agua verde" style="object-position:50% 18%" loading="lazy" decoding="async"></button><figcaption>Vale por <b>un paseo a donde usted elija</b></figcaption></figure></li>
+      <li style="--i:3"><figure class="foto"><button type="button" aria-label="Ver en grande: Los dos muy juntos de noche"><img src="img/5.jpeg" width="1280" height="960" alt="Los dos muy juntos de noche" style="object-position:30% 50%" loading="lazy" decoding="async"></button><figcaption>Vale por <b>una tarde de película en casa</b></figcaption></figure></li>
+      <li style="--i:4"><figure class="foto"><button type="button" aria-label="Ver en grande: Los dos en la mesa con sushi"><img src="img/6.jpeg" width="780" height="1040" alt="Los dos en la mesa con sushi" style="object-position:50% 18%" loading="lazy" decoding="async"></button><figcaption>Vale por <b>una cita sin celulares</b></figcaption></figure></li>
+      <li style="--i:5"><figure class="foto"><button type="button" aria-label="Ver en grande: Los dos en un juego mecánico, él haciendo caras"><img src="img/7.jpeg" width="780" height="1040" alt="Los dos en un juego mecánico, él haciendo caras" style="object-position:50% 10%" loading="lazy" decoding="async"></button><figcaption>Vale por <b>hacerla reír hasta llorar</b></figcaption></figure></li>
+      <li style="--i:6"><figure class="foto"><button type="button" aria-label="Ver en grande: Los dos sonriendo frente a la puerta"><img src="img/8.jpeg" width="960" height="1280" alt="Los dos sonriendo frente a la puerta" style="object-position:50% 34%" loading="lazy" decoding="async"></button><figcaption>Vale por <b>un atardecer juntos</b></figcaption></figure></li>
+      <li style="--i:7"><figure class="foto"><button type="button" aria-label="Ver en grande: Los dos abrazados en el agua"><img src="img/9.jpeg" width="960" height="1280" alt="Los dos abrazados en el agua" style="object-position:50% 58%" loading="lazy" decoding="async"></button><figcaption>Vale por <b>un día de naturaleza</b></figcaption></figure></li>
+      </ul>
+    </section>
+    <section class="carta">
+      <h2>Mi San Valentín favorita</h2>
+      <p>Quince meses juntos, y este es nuestro segundo San Valentín. Me sigue pareciendo increíble la suerte que tuve el día que usted llegó a mi vida.</p>
+      <p>Dicen que febrero es el mes del amor, pero con usted lo he sentido todos los meses: en los mensajes de buenos días, en las risas tontas, en los abrazos que arreglan cualquier día malo.</p>
+      <p>Gracias por quererme como me quiere, por su ternura y por la forma tan bonita en que cuida lo nuestro. Usted es mi premio mayor, y no lo digo solo porque lo diga el boleto.</p>
+      <p>Feliz mesiversario y feliz día del amor, mi reina. La amo muchísimo.</p>
+      <p class="firma">Siempre suyo</p>
     </section>
   </main>
-  <footer>Hecho especialmente para usted · Febrero 2027</footer>
-  <div class="burst" id="burst" aria-hidden="true"></div>
+
+  <dialog class="visor" id="visor" aria-label="Nuestras fotos en grande">
+    <div class="pista" id="pista" tabindex="0" aria-label="Deslice para ver más fotos"></div>
+    <button class="mando cerrar" type="button" id="cerrar" aria-label="Cerrar" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button class="mando antes" type="button" id="antes" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <p class="cuenta" id="cuenta" aria-live="polite"></p>
+    <button class="mando luego" type="button" id="luego" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </dialog>
 
   <script>
-    const calma=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function corazones(x,y,n=18){if(calma)return;const b=document.getElementById('burst');
-      for(let i=0;i<n;i++){const s=document.createElement('span');s.textContent='♥';s.style.left=x+'px';s.style.top=y+'px';
-        s.style.fontSize=(12+Math.random()*18)+'px';s.style.setProperty('--x',(Math.random()*260-130)+'px');s.style.setProperty('--y',(Math.random()*-220-40)+'px');
-        b.appendChild(s);setTimeout(()=>s.remove(),1700)}}
+    const $ = id => document.getElementById(id);
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+    document.documentElement.classList.add('js');
 
-    // Raspadita
-    const cv=document.getElementById('capa'),ctx=cv.getContext('2d');let listo=false,raspando=false;
-    function pintar(){const r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1;cv.width=r.width*dpr;cv.height=r.height*dpr;ctx.scale(dpr,dpr);
-      const g=ctx.createLinearGradient(0,0,r.width,r.height);g.addColorStop(0,'#c9c9cf');g.addColorStop(.5,'#eeeef2');g.addColorStop(1,'#b7b7be');
-      ctx.fillStyle=g;ctx.fillRect(0,0,r.width,r.height);ctx.fillStyle='#8d8d96';ctx.font='700 16px Segoe UI, Arial';ctx.textAlign='center';
-      for(let y=24;y<r.height;y+=34)for(let x=20;x<r.width;x+=46)ctx.fillText('♥',x+(y%68?23:0),y);
-      ctx.fillStyle='#5d5d66';ctx.font='800 15px Segoe UI, Arial';ctx.fillText('RASPE AQUÍ',r.width/2,r.height/2+5);ctx.globalCompositeOperation='destination-out'}
-    pintar();
-    function raspar(e){if(!raspando||listo)return;const r=cv.getBoundingClientRect();ctx.beginPath();ctx.arc(e.clientX-r.left,e.clientY-r.top,22,0,Math.PI*2);ctx.fill();revisar()}
-    let cuenta=0;function revisar(){if(++cuenta%12)return;const d=ctx.getImageData(0,0,cv.width,cv.height).data;let vacio=0;
-      for(let i=3;i<d.length;i+=64)if(d[i]===0)vacio++;if(vacio/(d.length/64)>.5)ganar()}
-    function ganar(){if(listo)return;listo=true;cv.classList.add('gone');const r=cv.getBoundingClientRect();corazones(r.left+r.width/2,r.top+r.height/2,30)}
-    cv.addEventListener('pointerdown',e=>{raspando=true;cv.setPointerCapture(e.pointerId);raspar(e)});
-    cv.addEventListener('pointermove',raspar);cv.addEventListener('pointerup',()=>raspando=false);
-    document.getElementById('revelar').onclick=ganar;
+    /* Visor: toque una foto para verla en grande */
+    const visor = $('visor'), pista = $('pista'), fotos = [...document.querySelectorAll('.foto')];
+    let actual = 0, espera;
+    fotos.forEach((f, i) => {
+      const de = f.querySelector('img'), s = document.createElement('figure'), pie = document.createElement('figcaption'), img = new Image(de.width, de.height);
+      img.alt = de.alt; img.loading = 'lazy'; img.src = de.getAttribute('src');
+      pie.textContent = f.querySelector('figcaption')?.textContent ?? '';
+      s.append(img, pie); pista.append(s);
+      f.querySelector('button')?.addEventListener('click', () => verFoto(i));
+    });
+    function pintar(i) {
+      actual = i; $('cuenta').textContent = `${i + 1} de ${fotos.length}`;
+      $('antes').disabled = i === 0; $('luego').disabled = i === fotos.length - 1;
+    }
+    function ir(i, suave) {
+      i = Math.max(0, Math.min(fotos.length - 1, i));
+      pista.scrollTo({ left: i * pista.clientWidth, behavior: suave && !quieto.matches ? 'smooth' : 'instant' });
+      pintar(i);
+    }
+    function verFoto(i) { visor.showModal(); ir(i, false); }
+    pista.addEventListener('scroll', () => {
+      clearTimeout(espera);
+      espera = setTimeout(() => { if (visor.open) pintar(Math.round(pista.scrollLeft / pista.clientWidth)); }, 90);
+    }, { passive: true });
+    $('antes').onclick = () => ir(actual - 1, true);
+    $('luego').onclick = () => ir(actual + 1, true);
+    $('cerrar').onclick = () => visor.close();
+    visor.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); ir(actual + 1, true); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); ir(actual - 1, true); }
+    });
+    addEventListener('resize', () => { if (visor.open) ir(actual, false); });
+    document.querySelectorAll('[data-ver]').forEach(b => b.addEventListener('click', () => verFoto(b.dataset.ver - 1)));
 
-    // Vales
-    document.querySelectorAll('.coupon button').forEach(b=>b.onclick=e=>{const c=b.closest('.coupon');if(c.classList.contains('used'))return;
-      c.classList.add('used');b.textContent='¡Canjeado!';corazones(e.clientX,e.clientY)});
+    /* El boleto: una capa lisa que se borra con el dedo */
+    const boleto = $('boleto'), capa = document.createElement('canvas'), k = capa.getContext('2d', { willReadFrequently: true });
+    capa.setAttribute('aria-hidden', 'true'); boleto.append(capa);
+    let previo = null, raspado = 0;
+    async function cubrir() {
+      if (raspado || boleto.classList.contains('listo')) return;
+      const e = Math.min(devicePixelRatio, 2); capa.width = boleto.clientWidth * e; capa.height = boleto.clientHeight * e; k.scale(e, e);
+      const w = boleto.clientWidth, h = boleto.clientHeight;
+      k.fillStyle = '#b3173d'; k.fillRect(0, 0, w, h);
+      k.fillStyle = '#fbdfe3'; k.textAlign = 'center'; k.font = `400 ${w * .1}px "Bellota Text", sans-serif`; k.fillText('Raspe aquí', w / 2, h / 2);
+    }
+    cubrir(); document.fonts.load('400 30px "Bellota Text"').then(cubrir); addEventListener('resize', cubrir);
+    const revelar = () => boleto.classList.add('listo');
+    capa.addEventListener('pointerdown', e => { capa.setPointerCapture(e.pointerId); previo = null; raspar(e); });
+    capa.addEventListener('pointermove', e => { if (e.buttons || e.pointerType === 'touch') raspar(e); });
+    function raspar(e) {
+      const r = capa.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      k.globalCompositeOperation = 'destination-out'; k.lineWidth = r.width * .17; k.lineCap = k.lineJoin = 'round';
+      k.beginPath(); k.moveTo(...(previo ?? [x - .1, y])); k.lineTo(x, y); k.stroke(); previo = [x, y];
+      if (++raspado % 12 === 0) {
+        const d = k.getImageData(0, 0, capa.width, capa.height).data; let v = 0, t = 0;
+        for (let i = 3; i < d.length; i += 4 * 97) { t++; if (!d[i]) v++; }
+        if (v / t > .5) revelar();
+      }
+    }
+    $('revelar').onclick = revelar;
   </script>
 </body>
 </html>
